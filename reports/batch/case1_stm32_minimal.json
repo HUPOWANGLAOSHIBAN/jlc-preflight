@@ -1,0 +1,329 @@
+{
+  "schema_version": "1.0",
+  "kind": "preflight_report",
+  "tool": {
+    "name": "jlc-preflight",
+    "version": "0.1.0"
+  },
+  "generated_at": "2026-12-16T16:28:21Z",
+  "input": {
+    "path": "D:\\项目\\日常对话\\project-103-jlc-preflight\\jlc-preflight\\examples\\case1_stm32_minimal.eprj3",
+    "source_format": "zip"
+  },
+  "strict": false,
+  "status": "pass",
+  "summary": {
+    "errors": 0,
+    "warnings": 0,
+    "infos": 0,
+    "total": 0,
+    "passed": true,
+    "gate_passed": true,
+    "strict": false,
+    "status": "pass"
+  },
+  "project": {
+    "name": "STM32F103C8T6 Minimal Board",
+    "board": "STM32-Minimal",
+    "revision": "1.0",
+    "author": "JLC-PreFlight Team",
+    "tool": "JLC-PreFlight sample generator",
+    "source_format": "zip",
+    "source_members": [
+      "project/project.json"
+    ],
+    "path": "D:\\项目\\日常对话\\project-103-jlc-preflight\\jlc-preflight\\examples\\case1_stm32_minimal.eprj3",
+    "component_count": 11,
+    "bom_line_count": 11,
+    "net_count": 8,
+    "metadata": {
+      "name": "STM32F103C8T6 Minimal Board",
+      "board": "STM32-Minimal",
+      "revision": "1.0",
+      "author": "JLC-PreFlight Team",
+      "projectName": "STM32F103C8T6 Minimal Board",
+      "boardName": "STM32-Minimal"
+    }
+  },
+  "findings": [],
+  "bom_audit": {
+    "total_components": 11,
+    "bom_lines": 11,
+    "matched_components": 11,
+    "missing_designators": [],
+    "unknown_entries": [],
+    "duplicate_bom_entries": [],
+    "quantity_mismatches": [],
+    "invalid_bom_lines": [],
+    "component_rows": [
+      {
+        "component_index": 1,
+        "designator": "U1",
+        "name": "STM32F103C8T6",
+        "footprint": "LQFP-48_L7.0-W7.0-P0.50-LS9.0-BL",
+        "lcsc": "C8734",
+        "quantity": 1,
+        "in_bom": true,
+        "bom_indexes": [
+          1
+        ],
+        "bom_quantities": [
+          1
+        ],
+        "status": "ok",
+        "issue": ""
+      },
+      {
+        "component_index": 2,
+        "designator": "C1",
+        "name": "100nF",
+        "footprint": "C0603",
+        "lcsc": "C14663",
+        "quantity": 1,
+        "in_bom": true,
+        "bom_indexes": [
+          2
+        ],
+        "bom_quantities": [
+          1
+        ],
+        "status": "ok",
+        "issue": ""
+      },
+      {
+        "component_index": 3,
+        "designator": "C2",
+        "name": "10uF",
+        "footprint": "C0805",
+        "lcsc": "C15850",
+        "quantity": 1,
+        "in_bom": true,
+        "bom_indexes": [
+          3
+        ],
+        "bom_quantities": [
+          1
+        ],
+        "status": "ok",
+        "issue": ""
+      },
+      {
+        "component_index": 4,
+        "designator": "C3",
+        "name": "100nF",
+        "footprint": "C0603",
+        "lcsc": "C14663",
+        "quantity": 1,
+        "in_bom": true,
+        "bom_indexes": [
+          4
+        ],
+        "bom_quantities": [
+          1
+        ],
+        "status": "ok",
+        "issue": ""
+      },
+      {
+        "component_index": 5,
+        "designator": "R1",
+        "name": "10k",
+        "footprint": "R0603",
+        "lcsc": "C25804",
+        "quantity": 1,
+        "in_bom": true,
+        "bom_indexes": [
+          5
+        ],
+        "bom_quantities": [
+          1
+        ],
+        "status": "ok",
+        "issue": ""
+      },
+      {
+        "component_index": 6,
+        "designator": "R2",
+        "name": "10k",
+        "footprint": "R0603",
+        "lcsc": "C25804",
+        "quantity": 1,
+        "in_bom": true,
+        "bom_indexes": [
+          6
+        ],
+        "bom_quantities": [
+          1
+        ],
+        "status": "ok",
+        "issue": ""
+      },
+      {
+        "component_index": 7,
+        "designator": "R3",
+        "name": "330R",
+        "footprint": "R0603",
+        "lcsc": "C23138",
+        "quantity": 1,
+        "in_bom": true,
+        "bom_indexes": [
+          7
+        ],
+        "bom_quantities": [
+          1
+        ],
+        "status": "ok",
+        "issue": ""
+      },
+      {
+        "component_index": 8,
+        "designator": "D1",
+        "name": "LED_Green",
+        "footprint": "LED0603-RD",
+        "lcsc": "C72043",
+        "quantity": 1,
+        "in_bom": true,
+        "bom_indexes": [
+          8
+        ],
+        "bom_quantities": [
+          1
+        ],
+        "status": "ok",
+        "issue": ""
+      },
+      {
+        "component_index": 9,
+        "designator": "SW1",
+        "name": "SW_Push",
+        "footprint": "SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL",
+        "lcsc": "C139154",
+        "quantity": 1,
+        "in_bom": true,
+        "bom_indexes": [
+          9
+        ],
+        "bom_quantities": [
+          1
+        ],
+        "status": "ok",
+        "issue": ""
+      },
+      {
+        "component_index": 10,
+        "designator": "J1",
+        "name": "Header_1x04",
+        "footprint": "HDR-TH_4P-P2.54-V",
+        "lcsc": "C27193",
+        "quantity": 1,
+        "in_bom": true,
+        "bom_indexes": [
+          10
+        ],
+        "bom_quantities": [
+          1
+        ],
+        "status": "ok",
+        "issue": ""
+      },
+      {
+        "component_index": 11,
+        "designator": "J2",
+        "name": "Header_1x02",
+        "footprint": "HDR-TH_2P-P2.54-V",
+        "lcsc": "C124378",
+        "quantity": 1,
+        "in_bom": true,
+        "bom_indexes": [
+          11
+        ],
+        "bom_quantities": [
+          1
+        ],
+        "status": "ok",
+        "issue": ""
+      }
+    ]
+  },
+  "nets": [
+    {
+      "name": "3V3",
+      "pins": [
+        "U1.1",
+        "C1.1",
+        "C2.1",
+        "R2.1",
+        "J1.1",
+        "J2.1"
+      ]
+    },
+    {
+      "name": "GND",
+      "pins": [
+        "U1.2",
+        "C1.2",
+        "C2.2",
+        "C3.2",
+        "R1.2",
+        "D1.2",
+        "SW1.2",
+        "J1.2",
+        "J2.2"
+      ]
+    },
+    {
+      "name": "NRST",
+      "pins": [
+        "U1.7",
+        "C3.1",
+        "R2.2",
+        "SW1.1"
+      ]
+    },
+    {
+      "name": "BOOT0",
+      "pins": [
+        "U1.44",
+        "R1.1"
+      ]
+    },
+    {
+      "name": "LED_CTRL",
+      "pins": [
+        "U1.10",
+        "R3.1"
+      ]
+    },
+    {
+      "name": "LED_A",
+      "pins": [
+        "R3.2",
+        "D1.1"
+      ]
+    },
+    {
+      "name": "SWDIO",
+      "pins": [
+        "U1.34",
+        "J1.3"
+      ]
+    },
+    {
+      "name": "SWCLK",
+      "pins": [
+        "U1.37",
+        "J1.4"
+      ]
+    }
+  ],
+  "parser_warnings": [],
+  "ai_advisor": {
+    "status": "disabled",
+    "enabled": false,
+    "provider": "",
+    "model": "",
+    "content": "",
+    "message": "未启用 --use-llm，仅输出本地规则结果。",
+    "error": ""
+  }
+}

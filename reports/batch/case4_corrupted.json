@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "kind": "error_report",
+  "tool": {
+    "name": "jlc-preflight",
+    "version": "0.1.0"
+  },
+  "generated_at": "2026-12-16T16:28:21Z",
+  "input": {
+    "path": "examples\\case4_corrupted.eprj3",
+    "source_format": null
+  },
+  "strict": false,
+  "status": "error",
+  "error": {
+    "code": "INVALID_ZIP",
+    "type": "ProjectParseError",
+    "message": "文件不是合法的 ZIP 工程包"
+  }
+}

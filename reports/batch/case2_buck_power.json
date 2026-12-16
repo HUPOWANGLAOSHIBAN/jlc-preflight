@@ -1,0 +1,441 @@
+{
+  "schema_version": "1.0",
+  "kind": "preflight_report",
+  "tool": {
+    "name": "jlc-preflight",
+    "version": "0.1.0"
+  },
+  "generated_at": "2026-12-16T16:28:21Z",
+  "input": {
+    "path": "D:\\项目\\日常对话\\project-103-jlc-preflight\\jlc-preflight\\examples\\case2_buck_power.eprj3",
+    "source_format": "zip"
+  },
+  "strict": false,
+  "status": "pass",
+  "summary": {
+    "errors": 0,
+    "warnings": 3,
+    "infos": 0,
+    "total": 3,
+    "passed": true,
+    "gate_passed": true,
+    "strict": false,
+    "status": "pass"
+  },
+  "project": {
+    "name": "TPS5430 Buck Power Module",
+    "board": "BUCK-3V3",
+    "revision": "1.1",
+    "author": "JLC-PreFlight Team",
+    "tool": "JLC-PreFlight sample generator",
+    "source_format": "zip",
+    "source_members": [
+      "project/project.json"
+    ],
+    "path": "D:\\项目\\日常对话\\project-103-jlc-preflight\\jlc-preflight\\examples\\case2_buck_power.eprj3",
+    "component_count": 14,
+    "bom_line_count": 14,
+    "net_count": 9,
+    "metadata": {
+      "name": "TPS5430 Buck Power Module",
+      "board": "BUCK-3V3",
+      "revision": "1.1",
+      "author": "JLC-PreFlight Team",
+      "projectName": "TPS5430 Buck Power Module",
+      "boardName": "BUCK-3V3"
+    }
+  },
+  "findings": [
+    {
+      "rule_id": "MISSING_LCSC",
+      "severity": "WARNING",
+      "category": "供应链完整性",
+      "title": "元件缺少立创编号",
+      "message": "位号 C3（47pF）没有 LCSC 立创商城编号。",
+      "suggestion": "在物料属性中补充立创商城编号（C 开头），或在 BOM 中标注为不贴片/自备料。",
+      "targets": [
+        "C3"
+      ],
+      "evidence": {
+        "component_index": 6,
+        "name": "47pF"
+      }
+    },
+    {
+      "rule_id": "MISSING_LCSC",
+      "severity": "WARNING",
+      "category": "供应链完整性",
+      "title": "元件缺少立创编号",
+      "message": "位号 R3（100k）没有 LCSC 立创商城编号。",
+      "suggestion": "在物料属性中补充立创商城编号（C 开头），或在 BOM 中标注为不贴片/自备料。",
+      "targets": [
+        "R3"
+      ],
+      "evidence": {
+        "component_index": 10,
+        "name": "100k"
+      }
+    },
+    {
+      "rule_id": "POWER_NET_NAMING",
+      "severity": "WARNING",
+      "category": "电源网络命名",
+      "title": "同一电源域出现多个网络名",
+      "message": "3.3V 电源域出现多个网络名：3V3、VCC_3V3、+3.3V。若本应相连，会被当成不同网络。",
+      "suggestion": "核对电源拓扑，统一本应等电位的网络名；刻意分区时保留隔离说明。",
+      "targets": [
+        "3V3",
+        "VCC_3V3",
+        "+3.3V"
+      ],
+      "evidence": {
+        "family": "positive",
+        "rail": "3.3V",
+        "names": [
+          "3V3",
+          "VCC_3V3",
+          "+3.3V"
+        ]
+      }
+    }
+  ],
+  "bom_audit": {
+    "total_components": 14,
+    "bom_lines": 14,
+    "matched_components": 14,
+    "missing_designators": [],
+    "unknown_entries": [],
+    "duplicate_bom_entries": [],
+    "quantity_mismatches": [],
+    "invalid_bom_lines": [],
+    "component_rows": [
+      {
+        "component_index": 1,
+        "designator": "U1",
+        "name": "TPS5430DDA",
+        "footprint": "SOIC-8_L4.9-W3.9-P1.27-LS6.0-BL",
+        "lcsc": "C47881",
+        "quantity": 1,
+        "in_bom": true,
+        "bom_indexes": [
+          1
+        ],
+        "bom_quantities": [
+          1
+        ],
+        "status": "ok",
+        "issue": ""
+      },
+      {
+        "component_index": 2,
+        "designator": "L1",
+        "name": "22uH",
+        "footprint": "IND-SMD_4P-L7.0-W6.6-L7.0",
+        "lcsc": "C408409",
+        "quantity": 1,
+        "in_bom": true,
+        "bom_indexes": [
+          2
+        ],
+        "bom_quantities": [
+          1
+        ],
+        "status": "ok",
+        "issue": ""
+      },
+      {
+        "component_index": 3,
+        "designator": "D1",
+        "name": "SS34",
+        "footprint": "SMA_L4.3-W2.6-LS5.2-RD",
+        "lcsc": "C8678",
+        "quantity": 1,
+        "in_bom": true,
+        "bom_indexes": [
+          3
+        ],
+        "bom_quantities": [
+          1
+        ],
+        "status": "ok",
+        "issue": ""
+      },
+      {
+        "component_index": 4,
+        "designator": "C1",
+        "name": "10uF",
+        "footprint": "C1206",
+        "lcsc": "C15850",
+        "quantity": 1,
+        "in_bom": true,
+        "bom_indexes": [
+          4
+        ],
+        "bom_quantities": [
+          1
+        ],
+        "status": "ok",
+        "issue": ""
+      },
+      {
+        "component_index": 5,
+        "designator": "C2",
+        "name": "100nF",
+        "footprint": "C0603",
+        "lcsc": "C14663",
+        "quantity": 1,
+        "in_bom": true,
+        "bom_indexes": [
+          5
+        ],
+        "bom_quantities": [
+          1
+        ],
+        "status": "ok",
+        "issue": ""
+      },
+      {
+        "component_index": 6,
+        "designator": "C3",
+        "name": "47pF",
+        "footprint": "C0603",
+        "lcsc": "",
+        "quantity": 1,
+        "in_bom": true,
+        "bom_indexes": [
+          6
+        ],
+        "bom_quantities": [
+          1
+        ],
+        "status": "ok",
+        "issue": ""
+      },
+      {
+        "component_index": 7,
+        "designator": "C4",
+        "name": "220uF",
+        "footprint": "CAP-SMD_6.3x7.7",
+        "lcsc": "C96927",
+        "quantity": 1,
+        "in_bom": true,
+        "bom_indexes": [
+          7
+        ],
+        "bom_quantities": [
+          1
+        ],
+        "status": "ok",
+        "issue": ""
+      },
+      {
+        "component_index": 8,
+        "designator": "R1",
+        "name": "10k",
+        "footprint": "R0603",
+        "lcsc": "C25804",
+        "quantity": 1,
+        "in_bom": true,
+        "bom_indexes": [
+          8
+        ],
+        "bom_quantities": [
+          1
+        ],
+        "status": "ok",
+        "issue": ""
+      },
+      {
+        "component_index": 9,
+        "designator": "R2",
+        "name": "3.24k",
+        "footprint": "R0603",
+        "lcsc": "C4190",
+        "quantity": 1,
+        "in_bom": true,
+        "bom_indexes": [
+          9
+        ],
+        "bom_quantities": [
+          1
+        ],
+        "status": "ok",
+        "issue": ""
+      },
+      {
+        "component_index": 10,
+        "designator": "R3",
+        "name": "100k",
+        "footprint": "R0603",
+        "lcsc": "",
+        "quantity": 1,
+        "in_bom": true,
+        "bom_indexes": [
+          10
+        ],
+        "bom_quantities": [
+          1
+        ],
+        "status": "ok",
+        "issue": ""
+      },
+      {
+        "component_index": 11,
+        "designator": "R4",
+        "name": "10k",
+        "footprint": "R0603",
+        "lcsc": "C25804",
+        "quantity": 1,
+        "in_bom": true,
+        "bom_indexes": [
+          11
+        ],
+        "bom_quantities": [
+          1
+        ],
+        "status": "ok",
+        "issue": ""
+      },
+      {
+        "component_index": 12,
+        "designator": "J1",
+        "name": "Header_1x02",
+        "footprint": "HDR-TH_2P-P2.54-V",
+        "lcsc": "C124378",
+        "quantity": 1,
+        "in_bom": true,
+        "bom_indexes": [
+          12
+        ],
+        "bom_quantities": [
+          1
+        ],
+        "status": "ok",
+        "issue": ""
+      },
+      {
+        "component_index": 13,
+        "designator": "J2",
+        "name": "Header_1x02",
+        "footprint": "HDR-TH_2P-P2.54-V",
+        "lcsc": "C124378",
+        "quantity": 1,
+        "in_bom": true,
+        "bom_indexes": [
+          13
+        ],
+        "bom_quantities": [
+          1
+        ],
+        "status": "ok",
+        "issue": ""
+      },
+      {
+        "component_index": 14,
+        "designator": "J3",
+        "name": "Header_1x02",
+        "footprint": "HDR-TH_2P-P2.54-V",
+        "lcsc": "C124378",
+        "quantity": 1,
+        "in_bom": true,
+        "bom_indexes": [
+          14
+        ],
+        "bom_quantities": [
+          1
+        ],
+        "status": "ok",
+        "issue": ""
+      }
+    ]
+  },
+  "nets": [
+    {
+      "name": "+5V",
+      "pins": [
+        "J1.1",
+        "C4.1",
+        "U1.2"
+      ]
+    },
+    {
+      "name": "GND",
+      "pins": [
+        "J1.2",
+        "C4.2",
+        "U1.5",
+        "D1.1",
+        "C1.2",
+        "R2.1",
+        "C3.2",
+        "J2.2",
+        "J3.2",
+        "R4.2"
+      ]
+    },
+    {
+      "name": "PH",
+      "pins": [
+        "U1.8",
+        "L1.1",
+        "D1.2",
+        "C2.2"
+      ]
+    },
+    {
+      "name": "BOOT",
+      "pins": [
+        "U1.1",
+        "C2.1"
+      ]
+    },
+    {
+      "name": "3V3",
+      "pins": [
+        "L1.2",
+        "C1.1",
+        "R1.1",
+        "J2.1"
+      ]
+    },
+    {
+      "name": "VCC_3V3",
+      "pins": [
+        "J3.1",
+        "R3.1"
+      ]
+    },
+    {
+      "name": "+3.3V",
+      "pins": [
+        "C3.1",
+        "R4.1"
+      ]
+    },
+    {
+      "name": "EN",
+      "pins": [
+        "U1.3",
+        "R3.2"
+      ]
+    },
+    {
+      "name": "FB",
+      "pins": [
+        "U1.4",
+        "R1.2",
+        "R2.2"
+      ]
+    }
+  ],
+  "parser_warnings": [],
+  "ai_advisor": {
+    "status": "disabled",
+    "enabled": false,
+    "provider": "",
+    "model": "",
+    "content": "",
+    "message": "未启用 --use-llm，仅输出本地规则结果。",
+    "error": ""
+  }
+}

@@ -16,6 +16,9 @@ venv/
 *.pem
 *.key
 
+# Local scratch files
+tmp/
+
 # Generated local reports
 reports/*.json
 reports/*.md

@@ -1,0 +1,497 @@
+{
+  "schema_version": "1.0",
+  "kind": "preflight_report",
+  "tool": {
+    "name": "jlc-preflight",
+    "version": "0.1.0"
+  },
+  "generated_at": "2026-12-16T16:28:21Z",
+  "input": {
+    "path": "D:\\项目\\日常对话\\project-103-jlc-preflight\\jlc-preflight\\examples\\case3_defective_iot.eprj3",
+    "source_format": "json"
+  },
+  "strict": false,
+  "status": "fail",
+  "summary": {
+    "errors": 8,
+    "warnings": 3,
+    "infos": 3,
+    "total": 14,
+    "passed": false,
+    "gate_passed": false,
+    "strict": false,
+    "status": "fail"
+  },
+  "project": {
+    "name": "Defective IoT Node Board",
+    "board": "DEFECTIVE-IOT",
+    "revision": "draft",
+    "author": "JLC-PreFlight Team",
+    "tool": "JLC-PreFlight sample generator",
+    "source_format": "json",
+    "source_members": [
+      "inline-json"
+    ],
+    "path": "D:\\项目\\日常对话\\project-103-jlc-preflight\\jlc-preflight\\examples\\case3_defective_iot.eprj3",
+    "component_count": 8,
+    "bom_line_count": 5,
+    "net_count": 5,
+    "metadata": {
+      "name": "Defective IoT Node Board",
+      "board": "DEFECTIVE-IOT",
+      "revision": "draft",
+      "author": "JLC-PreFlight Team",
+      "projectName": "Defective IoT Node Board",
+      "boardName": "DEFECTIVE-IOT"
+    }
+  },
+  "findings": [
+    {
+      "rule_id": "BOM_INVALID_ENTRY",
+      "severity": "ERROR",
+      "category": "BOM 完整性",
+      "title": "BOM 记录缺少位号",
+      "message": "以下 BOM 行没有有效位号：[5]。",
+      "suggestion": "为每条 BOM 记录填写 designator/designators，或删除空行。",
+      "targets": [
+        "BOM #5"
+      ],
+      "evidence": {
+        "bom_indexes": [
+          5
+        ]
+      }
+    },
+    {
+      "rule_id": "BOM_MISSING_ENTRY",
+      "severity": "ERROR",
+      "category": "BOM 完整性",
+      "title": "部分元件缺少 BOM 采购记录",
+      "message": "3 个元件未出现在 BOM 中：C2、L1、D1。",
+      "suggestion": "补齐 BOM 行并核对位号、数量和立创编号，避免漏贴或漏采。",
+      "targets": [
+        "C2",
+        "L1",
+        "D1"
+      ],
+      "evidence": {
+        "missing_designators": [
+          "C2",
+          "L1",
+          "D1"
+        ],
+        "bom_lines": 5
+      }
+    },
+    {
+      "rule_id": "BOM_QTY_MISMATCH",
+      "severity": "ERROR",
+      "category": "BOM 一致性",
+      "title": "BOM 数量与元件数量不一致",
+      "message": "BOM 第 2 行（R1）数量为 2，对应元件有效数量合计为 1。",
+      "suggestion": "核对 multi-part 单元与 BOM 展开规则，使采购数量等于贴片数量。",
+      "targets": [
+        "R1"
+      ],
+      "evidence": {
+        "bom_index": 2,
+        "designators": [
+          "R1"
+        ],
+        "bom_quantity": 2,
+        "expected_quantity": 1.0
+      }
+    },
+    {
+      "rule_id": "BOM_QTY_MISMATCH",
+      "severity": "ERROR",
+      "category": "BOM 一致性",
+      "title": "BOM 数量与元件数量不一致",
+      "message": "BOM 第 1 行（U1）数量为 1，对应元件有效数量合计为 2。",
+      "suggestion": "核对 multi-part 单元与 BOM 展开规则，使采购数量等于贴片数量。",
+      "targets": [
+        "U1"
+      ],
+      "evidence": {
+        "bom_index": 1,
+        "designators": [
+          "U1"
+        ],
+        "bom_quantity": 1,
+        "expected_quantity": 2.0
+      }
+    },
+    {
+      "rule_id": "DUPLICATE_DESIGNATOR",
+      "severity": "ERROR",
+      "category": "位号完整性",
+      "title": "位号重复",
+      "message": "位号 U1 被 2 个元件重复使用（元件序号：[1, 2]）。",
+      "suggestion": "重新标注重复位号，确保每个元件实例在原理图和 PCB 中唯一。",
+      "targets": [
+        "U1",
+        "U1"
+      ],
+      "evidence": {
+        "designator": "U1",
+        "component_indexes": [
+          1,
+          2
+        ],
+        "count": 2
+      }
+    },
+    {
+      "rule_id": "INVALID_QUANTITY",
+      "severity": "ERROR",
+      "category": "数量一致性",
+      "title": "元件数量不是正整数",
+      "message": "位号 C2 的数量为 0，不满足正整数要求。",
+      "suggestion": "检查原理图多单元器件数量或导出字段，将 quantity/qty 修正为正整数。",
+      "targets": [
+        "C2"
+      ],
+      "evidence": {
+        "component_index": 6,
+        "quantity": 0
+      }
+    },
+    {
+      "rule_id": "MISSING_FOOTPRINT",
+      "severity": "ERROR",
+      "category": "封装完整性",
+      "title": "元件缺少封装",
+      "message": "位号 R1 未提供 PCB 封装/封装名。",
+      "suggestion": "为该元件绑定正确封装，并核对引脚间距、焊盘与装配方向。",
+      "targets": [
+        "R1"
+      ],
+      "evidence": {
+        "component_index": 4,
+        "name": "10k"
+      }
+    },
+    {
+      "rule_id": "UNASSIGNED_DESIGNATOR",
+      "severity": "ERROR",
+      "category": "位号完整性",
+      "title": "存在未完成的元件位号",
+      "message": "第 3 个元件的位号“U?”为空或仍包含问号。",
+      "suggestion": "在原理图中完成位号标注（Annotation）后重新导出工程。",
+      "targets": [
+        "元件 #3"
+      ],
+      "evidence": {
+        "component_index": 3,
+        "designator": "U?"
+      }
+    },
+    {
+      "rule_id": "BOM_UNKNOWN_DESIGNATOR",
+      "severity": "WARNING",
+      "category": "BOM 一致性",
+      "title": "BOM 引用了工程中不存在的位号",
+      "message": "BOM 中的未知位号：第 4 行 X9。",
+      "suggestion": "确认 BOM 是否来自旧版本，并与当前工程重新同步。",
+      "targets": [
+        "X9"
+      ],
+      "evidence": {
+        "entries": [
+          {
+            "bom_index": 4,
+            "designator": "X9",
+            "key": "X9"
+          }
+        ]
+      }
+    },
+    {
+      "rule_id": "MISSING_LCSC",
+      "severity": "WARNING",
+      "category": "供应链完整性",
+      "title": "元件缺少立创编号",
+      "message": "位号 C1（100nF）没有 LCSC 立创商城编号。",
+      "suggestion": "在物料属性中补充立创商城编号（C 开头），或在 BOM 中标注为不贴片/自备料。",
+      "targets": [
+        "C1"
+      ],
+      "evidence": {
+        "component_index": 5,
+        "name": "100nF"
+      }
+    },
+    {
+      "rule_id": "POWER_NET_NAMING",
+      "severity": "WARNING",
+      "category": "电源网络命名",
+      "title": "同一电源域出现多个网络名",
+      "message": "3.3V 电源域出现多个网络名：3V3、VCC_3V3。若本应相连，会被当成不同网络。",
+      "suggestion": "核对电源拓扑，统一本应等电位的网络名；刻意分区时保留隔离说明。",
+      "targets": [
+        "3V3",
+        "VCC_3V3"
+      ],
+      "evidence": {
+        "family": "positive",
+        "rail": "3.3V",
+        "names": [
+          "3V3",
+          "VCC_3V3"
+        ]
+      }
+    },
+    {
+      "rule_id": "MISSING_MPN",
+      "severity": "INFO",
+      "category": "可制造性信息",
+      "title": "元件缺少制造商料号",
+      "message": "位号 L1（10uH）未填写 MPN，跨供应商替代时辨识度较低。",
+      "suggestion": "如已知精确料号，建议补充 MPN 与制造商；阻容等通用件可按团队规范处理。",
+      "targets": [
+        "L1"
+      ],
+      "evidence": {
+        "component_index": 7,
+        "name": "10uH"
+      }
+    },
+    {
+      "rule_id": "NET_SINGLE_PIN",
+      "severity": "INFO",
+      "category": "连接性信息",
+      "title": "网络仅连接一个引脚",
+      "message": "网络 I2C_SDA 仅列出 1 个引脚：U1.4。",
+      "suggestion": "若它是测试点或悬空网络可忽略，否则请检查是否漏连。",
+      "targets": [
+        "I2C_SDA"
+      ],
+      "evidence": {
+        "pins": [
+          "U1.4"
+        ]
+      }
+    },
+    {
+      "rule_id": "NET_WITHOUT_PINS",
+      "severity": "INFO",
+      "category": "连接性信息",
+      "title": "网络未列出引脚",
+      "message": "网络 BOOT 没有提供连接引脚，无法核对连接关系。",
+      "suggestion": "确认导出是否包含网络节点；如不需要连接性检查可忽略。",
+      "targets": [
+        "BOOT"
+      ],
+      "evidence": {
+        "pin_count": 0
+      }
+    }
+  ],
+  "bom_audit": {
+    "total_components": 8,
+    "bom_lines": 5,
+    "matched_components": 4,
+    "missing_designators": [
+      "C2",
+      "L1",
+      "D1"
+    ],
+    "unknown_entries": [
+      {
+        "bom_index": 4,
+        "designator": "X9",
+        "key": "X9"
+      }
+    ],
+    "duplicate_bom_entries": [],
+    "quantity_mismatches": [
+      {
+        "bom_index": 1,
+        "designators": [
+          "U1"
+        ],
+        "bom_quantity": 1,
+        "expected_quantity": 2.0
+      },
+      {
+        "bom_index": 2,
+        "designators": [
+          "R1"
+        ],
+        "bom_quantity": 2,
+        "expected_quantity": 1.0
+      }
+    ],
+    "invalid_bom_lines": [
+      5
+    ],
+    "component_rows": [
+      {
+        "component_index": 1,
+        "designator": "U1",
+        "name": "STM32F103C8T6",
+        "footprint": "LQFP-48",
+        "lcsc": "C8734",
+        "quantity": 1,
+        "in_bom": true,
+        "bom_indexes": [
+          1
+        ],
+        "bom_quantities": [
+          1
+        ],
+        "status": "mismatch",
+        "issue": "BOM 数量与元件数量不一致"
+      },
+      {
+        "component_index": 2,
+        "designator": "U1",
+        "name": "ESP32-WROOM-32D",
+        "footprint": "MODULE-38P",
+        "lcsc": "C701342",
+        "quantity": 1,
+        "in_bom": true,
+        "bom_indexes": [
+          1
+        ],
+        "bom_quantities": [
+          1
+        ],
+        "status": "mismatch",
+        "issue": "BOM 数量与元件数量不一致"
+      },
+      {
+        "component_index": 3,
+        "designator": "U?",
+        "name": "CH340C",
+        "footprint": "SOP-16",
+        "lcsc": "C84681",
+        "quantity": 1,
+        "in_bom": false,
+        "bom_indexes": [],
+        "bom_quantities": [],
+        "status": "unassigned",
+        "issue": "位号为空或处于待定状态，无法与 BOM 匹配"
+      },
+      {
+        "component_index": 4,
+        "designator": "R1",
+        "name": "10k",
+        "footprint": "",
+        "lcsc": "C25804",
+        "quantity": 1,
+        "in_bom": true,
+        "bom_indexes": [
+          2
+        ],
+        "bom_quantities": [
+          2
+        ],
+        "status": "mismatch",
+        "issue": "BOM 数量与元件数量不一致"
+      },
+      {
+        "component_index": 5,
+        "designator": "C1",
+        "name": "100nF",
+        "footprint": "C0603",
+        "lcsc": "",
+        "quantity": 1,
+        "in_bom": true,
+        "bom_indexes": [
+          3
+        ],
+        "bom_quantities": [
+          1
+        ],
+        "status": "ok",
+        "issue": ""
+      },
+      {
+        "component_index": 6,
+        "designator": "C2",
+        "name": "10uF",
+        "footprint": "C0805",
+        "lcsc": "C15850",
+        "quantity": 0,
+        "in_bom": false,
+        "bom_indexes": [],
+        "bom_quantities": [],
+        "status": "missing",
+        "issue": "BOM 中缺少该元件的采购记录"
+      },
+      {
+        "component_index": 7,
+        "designator": "L1",
+        "name": "10uH",
+        "footprint": "IND-SMD_4P",
+        "lcsc": "C408409",
+        "quantity": 1,
+        "in_bom": false,
+        "bom_indexes": [],
+        "bom_quantities": [],
+        "status": "missing",
+        "issue": "BOM 中缺少该元件的采购记录"
+      },
+      {
+        "component_index": 8,
+        "designator": "D1",
+        "name": "TVS 5V",
+        "footprint": "SOD-323",
+        "lcsc": "C1234",
+        "quantity": 1,
+        "in_bom": false,
+        "bom_indexes": [],
+        "bom_quantities": [],
+        "status": "missing",
+        "issue": "BOM 中缺少该元件的采购记录"
+      }
+    ]
+  },
+  "nets": [
+    {
+      "name": "3V3",
+      "pins": [
+        "U1.1",
+        "C1.1",
+        "C2.1"
+      ]
+    },
+    {
+      "name": "VCC_3V3",
+      "pins": [
+        "U1.2",
+        "D1.1"
+      ]
+    },
+    {
+      "name": "GND",
+      "pins": [
+        "U1.3",
+        "C1.2",
+        "C2.2",
+        "D1.2"
+      ]
+    },
+    {
+      "name": "I2C_SDA",
+      "pins": [
+        "U1.4"
+      ]
+    },
+    {
+      "name": "BOOT",
+      "pins": []
+    }
+  ],
+  "parser_warnings": [],
+  "ai_advisor": {
+    "status": "disabled",
+    "enabled": false,
+    "provider": "",
+    "model": "",
+    "content": "",
+    "message": "未启用 --use-llm，仅输出本地规则结果。",
+    "error": ""
+  }
+}

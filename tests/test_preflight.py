@@ -638,3 +638,150 @@ def test_cli_output_directory_for_check_is_controlled_error(capsys, tmp_path: Pa
     captured = capsys.readouterr()
     assert captured.out == ""
     assert "OUTPUT_IS_DIRECTORY" in captured.err
+
+
+def test_cli_batch_json_envelope_and_output_directory(capsys, tmp_path: Path) -> None:
+    inputs = [
+        str(EXAMPLES / "case1_stm32_minimal.eprj3"),
+        str(EXAMPLES / "case2_buck_power.eprj3"),
+        str(EXAMPLES / "case4_corrupted.eprj3"),
+    ]
+    code = main(["batch", *inputs, "--format", "json"])
+    assert code == 3
+    envelope = json.loads(capsys.readouterr().out)
+    assert envelope["kind"] == "batch_report"
+    assert envelope["summary"] == {"total": 3, "passed": 2, "failed": 0, "errors": 1}
+    assert [entry["status"] for entry in envelope["results"]] == ["pass", "pass", "error"]
+
+    output_dir = tmp_path / "batch-out"
+    code = main(["batch", *inputs, "--format", "json", "--output", str(output_dir)])
+    assert code == 3
+    assert "批量体检完成" in capsys.readouterr().out
+    assert sorted(path.name for path in output_dir.iterdir()) == [
+        "case1_stm32_minimal.json", "case2_buck_power.json", "case4_corrupted.json",
+    ]
+    assert json.loads((output_dir / "case1_stm32_minimal.json").read_text(encoding="utf-8"))["status"] == "pass"
+    error_report = json.loads((output_dir / "case4_corrupted.json").read_text(encoding="utf-8"))
+    assert error_report["kind"] == "error_report"
+    assert error_report["error"]["code"] == "INVALID_ZIP"
+
+
+def test_cli_batch_scans_directory_and_handles_empty_directory(generator, capsys, tmp_path: Path) -> None:
+    bank = tmp_path / "bank"
+    generator.generate_samples(bank)
+    code = main(["batch", str(bank), "--format", "json"])
+    data = json.loads(capsys.readouterr().out)
+    assert code == 3
+    assert data["summary"] == {"total": 4, "passed": 2, "failed": 1, "errors": 1}
+    assert [entry["status"] for entry in data["results"]] == ["pass", "pass", "fail", "error"]
+
+    empty_dir = tmp_path / "empty"
+    empty_dir.mkdir()
+    code = main(["batch", str(empty_dir), "--format", "json"])
+    error = json.loads(capsys.readouterr().out)
+    assert code == 3
+    assert error["kind"] == "error_report"
+    assert error["error"]["code"] == "NO_BATCH_FILES"
+
+
+@pytest.mark.parametrize("command", ["batch", "demo"])
+def test_cli_directory_output_must_be_a_directory(capsys, tmp_path: Path, command: str) -> None:
+    occupied = tmp_path / "occupied.txt"
+    occupied.write_text("keep", encoding="utf-8")
+    if command == "batch":
+        argv = ["batch", str(EXAMPLES / "case1_stm32_minimal.eprj3"), "--format", "json", "--output", str(occupied)]
+    else:
+        argv = ["demo", "--format", "json", "--output", str(occupied)]
+    code = main(argv)
+    assert code == 3
+    error = json.loads(capsys.readouterr().out)
+    assert error["error"]["code"] == "OUTPUT_NOT_DIRECTORY"
+    assert occupied.read_text(encoding="utf-8") == "keep"
+
+
+def test_cli_demo_json_standard_strict_and_output(capsys, tmp_path: Path) -> None:
+    code = main(["demo", "--format", "json"])
+    assert code == 0
+    standard = json.loads(capsys.readouterr().out)
+    assert standard["kind"] == "demo_report"
+    assert standard["summary"] == {"total": 4, "passed": 2, "failed": 1, "errors": 1}
+    assert [entry["status"] for entry in standard["results"]] == ["pass", "pass", "fail", "error"]
+    assert standard["results"][3]["error_report"]["error"]["code"] == "INVALID_ZIP"
+
+    code = main(["demo", "--format", "json", "--strict"])
+    assert code == 0
+    strict = json.loads(capsys.readouterr().out)
+    assert strict["summary"] == {"total": 4, "passed": 1, "failed": 2, "errors": 1}
+
+    output_dir = tmp_path / "demo-out"
+    code = main(["demo", "--format", "json", "--output", str(output_dir)])
+    assert code == 0
+    assert "演示完成" in capsys.readouterr().out
+    assert len(list(output_dir.glob("*.json"))) == 4
+    assert json.loads((output_dir / "case4_corrupted.json").read_text(encoding="utf-8"))["kind"] == "error_report"
+
+
+def test_cli_doctor_json_markdown_and_output(capsys, tmp_path: Path) -> None:
+    code = main(["doctor", "--format", "json"])
+    assert code == 0
+    data = json.loads(capsys.readouterr().out)
+    assert data["kind"] == "doctor_report"
+    assert data["tool"]["version"] == __version__
+    assert isinstance(data["eda_cli"]["available"], bool)
+    assert data["llm"]["api_key_configured"] is False
+    assert "api_key" not in data["llm"]
+    assert data["examples"]["present"] is True
+    assert set(data["examples"]["cases"]) == {
+        "case1_stm32_minimal.eprj3", "case2_buck_power.eprj3",
+        "case3_defective_iot.eprj3", "case4_corrupted.eprj3",
+    }
+
+    code = main(["doctor"])
+    assert code == 0
+    markdown = capsys.readouterr().out
+    assert "# JLC-PreFlight 环境诊断" in markdown
+    assert "未配置" in markdown
+    assert "EDA CLI" in markdown
+
+    destination = tmp_path / "nested" / "doctor.json"
+    code = main(["doctor", "--format", "json", "--output", str(destination)])
+    assert code == 0
+    assert "诊断结果已写入" in capsys.readouterr().out
+    assert json.loads(destination.read_text(encoding="utf-8"))["kind"] == "doctor_report"
+
+
+def test_cli_missing_file_returns_structured_error(capsys, tmp_path: Path) -> None:
+    code = main(["check", str(tmp_path / "missing.eprj3"), "--format", "json"])
+    assert code == 3
+    error = json.loads(capsys.readouterr().out)
+    assert error["error"]["code"] == "FILE_NOT_FOUND"
+    assert error["status"] == "error"
+
+
+def test_cli_batch_deduplicates_output_filenames(capsys, tmp_path: Path) -> None:
+    source = (EXAMPLES / "case1_stm32_minimal.eprj3").read_bytes()
+    first = tmp_path / "a" / "project.eprj3"
+    second = tmp_path / "b" / "project.eprj3"
+    for path in (first, second):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(source)
+    output_dir = tmp_path / "out"
+    code = main(["batch", str(first), str(second), "--format", "json", "--output", str(output_dir)])
+    assert code == 0
+    assert sorted(path.name for path in output_dir.iterdir()) == ["project-2.json", "project.json"]
+
+
+def test_module_entrypoint_from_other_working_directory(tmp_path: Path) -> None:
+    environment = os.environ.copy()
+    source_path = str(REPO_ROOT / "src")
+    existing = environment.get("PYTHONPATH", "")
+    environment["PYTHONPATH"] = source_path + (os.pathsep + existing if existing else "")
+    environment["PYTHONIOENCODING"] = "utf-8"
+    completed = subprocess.run(
+        [sys.executable, "-m", "jlc_preflight", "--version"],
+        cwd=tmp_path, env=environment, capture_output=True, text=True,
+        encoding="utf-8", errors="replace", timeout=20, check=False,
+    )
+    assert completed.returncode == 0
+    assert __version__ in completed.stdout
+    assert completed.stderr == ""

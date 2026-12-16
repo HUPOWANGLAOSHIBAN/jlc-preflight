@@ -1,0 +1,164 @@
+{
+  "project": {
+    "name": "Defective IoT Node Board",
+    "board": "DEFECTIVE-IOT",
+    "revision": "draft",
+    "author": "JLC-PreFlight Team"
+  },
+  "generator": "JLC-PreFlight sample generator",
+  "components": [
+    {
+      "designator": "U1",
+      "name": "STM32F103C8T6",
+      "footprint": "LQFP-48",
+      "lcsc": "C8734",
+      "quantity": 1,
+      "library": "LCSC",
+      "mpn": "STM32F103C8T6",
+      "manufacturer": "STMicroelectronics",
+      "category": "MCU",
+      "description": "Main controller"
+    },
+    {
+      "designator": "U1",
+      "name": "ESP32-WROOM-32D",
+      "footprint": "MODULE-38P",
+      "lcsc": "C701342",
+      "quantity": 1,
+      "library": "LCSC",
+      "mpn": "ESP32-WROOM-32D",
+      "manufacturer": "Espressif",
+      "category": "Wireless",
+      "description": "Duplicate designator on purpose"
+    },
+    {
+      "designator": "U?",
+      "name": "CH340C",
+      "footprint": "SOP-16",
+      "lcsc": "C84681",
+      "quantity": 1,
+      "library": "LCSC",
+      "mpn": "CH340C",
+      "manufacturer": "WCH",
+      "category": "Interface",
+      "description": "Unannotated designator"
+    },
+    {
+      "designator": "R1",
+      "name": "10k",
+      "footprint": "",
+      "lcsc": "C25804",
+      "quantity": 1,
+      "library": "LCSC",
+      "mpn": "RC0603FR-0710KL",
+      "manufacturer": "YAGEO",
+      "category": "Resistor",
+      "description": "Missing footprint"
+    },
+    {
+      "designator": "C1",
+      "name": "100nF",
+      "footprint": "C0603",
+      "lcsc": "",
+      "quantity": 1,
+      "library": "LCSC",
+      "mpn": "CL10B104KB8NNNC",
+      "manufacturer": "Samsung",
+      "category": "Capacitor",
+      "description": "Missing LCSC code"
+    },
+    {
+      "designator": "C2",
+      "name": "10uF",
+      "footprint": "C0805",
+      "lcsc": "C15850",
+      "quantity": 0,
+      "library": "LCSC",
+      "mpn": "CL21A106KAYNNNE",
+      "manufacturer": "Samsung",
+      "category": "Capacitor",
+      "description": "Invalid quantity zero"
+    },
+    {
+      "designator": "L1",
+      "name": "10uH",
+      "footprint": "IND-SMD_4P",
+      "lcsc": "C408409",
+      "quantity": 1,
+      "library": "LCSC",
+      "mpn": "",
+      "manufacturer": "",
+      "category": "Inductor",
+      "description": "Missing MPN"
+    },
+    {
+      "designator": "D1",
+      "name": "TVS 5V",
+      "footprint": "SOD-323",
+      "lcsc": "C1234",
+      "quantity": 1,
+      "library": "LCSC",
+      "mpn": "PESD5V0S1BA",
+      "manufacturer": "Nexperia",
+      "category": "Protection",
+      "description": "ESD protection"
+    }
+  ],
+  "bom": [
+    {
+      "designator": "U1",
+      "quantity": 1
+    },
+    {
+      "designator": "R1",
+      "quantity": 2
+    },
+    {
+      "designator": "C1",
+      "quantity": 1
+    },
+    {
+      "designator": "X9",
+      "quantity": 1
+    },
+    {
+      "quantity": 1
+    }
+  ],
+  "nets": [
+    {
+      "name": "3V3",
+      "pins": [
+        "U1.1",
+        "C1.1",
+        "C2.1"
+      ]
+    },
+    {
+      "name": "VCC_3V3",
+      "pins": [
+        "U1.2",
+        "D1.1"
+      ]
+    },
+    {
+      "name": "GND",
+      "pins": [
+        "U1.3",
+        "C1.2",
+        "C2.2",
+        "D1.2"
+      ]
+    },
+    {
+      "name": "I2C_SDA",
+      "pins": [
+        "U1.4"
+      ]
+    },
+    {
+      "name": "BOOT",
+      "pins": []
+    }
+  ]
+}

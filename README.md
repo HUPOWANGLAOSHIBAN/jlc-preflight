@@ -19,7 +19,7 @@
 | G3 | BOM 审计与双格式报告输出 | 输出元件级 BOM 对账明细，支持中文 Markdown 与机读 JSON 报告 | 已完成 | `src/jlc_preflight/reporter.py` |
 | G4 | 可选 AI 语义诊断与离线降级 | 支持 OpenAI / Gemini 接口与环境变量配置；无 Key、超时或异常时自动降级且不覆盖门禁 | 已完成 | `src/jlc_preflight/llm_advisor.py` |
 | G5 | CLI 入口与 Agent Skill 封装 | 提供 `check`、`batch`、`demo`、`doctor` 子命令及标准退出码（0/1/2/3），配套 `SKILL.md` | 已完成 | `src/jlc_preflight/cli.py`、`skills/jlc-preflight/SKILL.md` |
-| G6 | 可复现测试样例与自动化测试 | 提供 ≥3 个标准测试样例与异常样例，全量 `pytest` 单元测试通过 | 已完成 | `examples/generate_samples.py`、`tests/test_preflight.py`（40 passed） |
+| G6 | 可复现测试样例与自动化测试 | 提供 ≥3 个标准测试样例与异常样例，全量 `pytest` 单元测试通过 | 已完成 | `examples/generate_samples.py`、`tests/test_preflight.py`（48 passed） |
 
 ---
 
@@ -69,7 +69,7 @@ jlc-preflight check examples/case2_buck_power.eprj3 --strict --format markdown -
 # 批量检查目录下所有工程并输出 JSON 报告
 jlc-preflight batch examples --format json --output reports/batch
 
-# 运行自动化测试（40 个用例）
+# 运行自动化测试（48 个用例）
 python -m pytest -v
 ```
 

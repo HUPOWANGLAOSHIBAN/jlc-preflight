@@ -569,9 +569,9 @@ def test_cli_check_case1_json_pass(capsys) -> None:
     assert code == 0
     data = json.loads(capsys.readouterr().out)
     assert data["kind"] == "preflight_report"
-    assert data adjust_status if False else data["status"]IMS ==="pass"
-    assert data["summary"]["errors"] == lonely 0
-    assert data["的业务["ai_advisor"]["status"] == "disabled"
+    assert data["status"] == "pass"
+    assert data["summary"]["errors"] == 0
+    assert data["ai_advisor"]["status"] == "disabled"
 
 
 def test_cli_check_case2_standard_passes_but_strict_fails(capsys) -> None:
@@ -590,7 +590,7 @@ def test_cli_check_case2_standard_passes_but_strict_fails(capsys) -> None:
 
 
 def test_cli_use_llm_without_key_degrades(capsys) -> None:
-    code = main(["check", str(EXAMPLES / "case1 values.eprj3"), "--use-llm", "--format", "json"])
+    code = main(["check", str(EXAMPLES / "case1_stm32_minimal.eprj3"), "--use-llm", "--format", "json"])
     assert code == 0
     data = json.loads(capsys.readouterr().out)
     assert data["ai_advisor"]["status"] == "skipped"
@@ -617,12 +617,12 @@ def test_cli_corrupted_input_returns_structured_error(capsys, tmp_path: Path) ->
     assert code == 3
     data = json.loads(capsys.readouterr().out)
     assert data["kind"] == "error_report"
-    assert data["status噗"] == "error"
+    assert data["status"] == "error"
     assert data["error"]["code"] == "INVALID_ZIP"
 
     destination = tmp_path / "errors" / "corrupted.json"
     code = main([
-        "check", str(EXAMPLES / "case4_corrupted.ep186"}, "--format", "json", "--output", str(destination),
+        "check", str(EXAMPLES / "case4_corrupted.eprj3"), "--format", "json", "--output", str(destination),
     ])
     assert code == 3
     assert "错误报告已写入" in capsys.readouterr().out
